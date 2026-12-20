@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Narendar V | Profile</title>
+  <script>
+    // Set the theme before the page is painted.
+    let chosenTheme = null;
+    try {
+      const saved = localStorage.getItem('profile-theme');
+      if (saved === 'light' || saved === 'dark') chosenTheme = saved;
+    } catch (_) { /* Storage may be unavailable for local files. */ }
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+    }
+    applyTheme(chosenTheme || (systemTheme.matches ? 'dark' : 'light'));
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --avatar-size: 96px;
+      --page: #eef2f6;
+      --card: #ffffff;
+      --text: #182331;
+      --muted: #465467;
+      --accent: #2459a6;
+      --accent-hover: #194783;
+      --space-sm: .5rem;
+      --space-md: .875rem;
+      --space-lg: 1.25rem;
+      --avatar-fill: rgb(36 89 166 / 10%);
+      --card-border: transparent;
+      --button-text: #ffffff;
+      --shadow: 0 8px 28px rgb(24 35 49 / 10%);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #151b24;
+      --card: #222c39;
+      --text: #f1f5fa;
+      --muted: #c0cbd9;
+      --accent: #93baff;
+      --accent-hover: #b4ceff;
+      --avatar-fill: rgb(147 186 255 / 12%);
+      --card-border: #394758;
+      --button-text: #172338;
+      --shadow: 0 8px 28px rgb(0 0 0 / 22%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      color: var(--text);
+      background: var(--page);
+      font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    body, .card, button, .badge, a {
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      min-width: 0;
+      margin: auto;
+      padding: var(--space-lg) clamp(16px, 5vw, 28px);
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .utility {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: var(--space-sm);
+    }
+    /* The utility stays in the card's normal flow. */
+    #theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-color: var(--card-border);
+      color: var(--muted);
+      font-size: .875rem;
+    }
+    #theme-toggle svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .dark-option, .light-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .light-option, :root[data-theme="dark"] .dark-option { display: none; }
+    :root[data-theme="dark"] .light-option { display: inline-flex; }
+    .avatar {
+      width: var(--avatar-size);
+      height: var(--avatar-size);
+      margin: 0 auto var(--space-sm);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--avatar-fill);
+      border-radius: 50%;
+      color: var(--accent);
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+    /* Stack the portrait over the initials for the loading fallback. */
+    .avatar > * { grid-area: 1 / 1; }
+    .avatar img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
+    .role { margin: var(--space-sm) 0 0; color: var(--muted); }
+    section { margin-top: var(--space-lg); }
+    h2 {
+      margin: 0 0 var(--space-sm);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .social {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      font-size: .875rem;
+    }
+    .social a {
+      padding: 4px 10px;
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      text-decoration: none;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .badge {
+      padding: 6px 10px;
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      font-size: .875rem;
+      color: var(--text);
+    }
+    address { font-style: normal; }
+    address a {
+      display: block;
+      width: fit-content;
+      margin: var(--space-sm) auto 0;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--muted);
+    }
+    a { color: var(--text); overflow-wrap: anywhere; }
+    button {
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #save-contact {
+      width: 100%;
+      margin-top: var(--space-lg);
+      background: var(--accent);
+      color: var(--button-text);
+    }
+    /* Hover treatments are limited to devices with a hovering pointer. */
+    @media (hover: hover) {
+      #save-contact:hover { background: var(--accent-hover); }
+      #theme-toggle:hover, .social a:hover {
+        background: color-mix(in srgb, var(--accent-hover) 10%, var(--card));
+      }
+      address a:hover { text-decoration-color: var(--accent-hover); }
+    }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="utility">
+      <button id="theme-toggle" type="button"
+        aria-label="Switch to dark mode" title="Switch to dark mode">
+        <span class="dark-option" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg>
+          Dark
+        </span>
+        <span class="light-option" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>
+          </svg>
+          Light
+        </span>
+      </button>
+    </div>
+    <header>
+      <div class="avatar">
+        <span aria-hidden="true">NV</span>
+        <img src="photo-avatar.jpg" width="96" height="96" alt="Portrait of Narendar V"
+          onerror="this.remove()">
+      </div>
+      <h1 id="name">Narendar V</h1>
+      <p class="role" id="role">AI Engineer</p>
+      <nav class="social" aria-label="Social profiles">
+        <a href="https://github.com/naren-ctrl" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/narendar-v-a82800344" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </header>
+    <section aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical skills</h2>
+      <ul class="skills">
+        <li class="badge">Python &amp; FastAPI</li>
+        <li class="badge">React &amp; JavaScript</li>
+        <li class="badge">LLM Integration</li>
+      </ul>
+    </section>
+    <section class="details" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <address>
+        <a id="email" href="mailto:narenv0402@gmail.com">narenv0402@gmail.com</a>
+        <a id="phone" href="tel:+919566764352">+91 95667 64352</a>
+      </address>
+    </section>
+    <button id="save-contact" type="button">Save contact</button>
+  </main>
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    function syncToggle() {
+      const label = document.documentElement.dataset.theme === 'dark'
+        ? 'Switch to light mode' : 'Switch to dark mode';
+      toggle.setAttribute('aria-label', label);
+      toggle.title = label;
+    }
+    syncToggle();
+    toggle.addEventListener('click', () => {
+      chosenTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(chosenTheme);
+      syncToggle();
+      try { localStorage.setItem('profile-theme', chosenTheme); } catch (_) { /* Keep it in memory. */ }
+    });
+    systemTheme.addEventListener('change', event => {
+      if (!chosenTheme) {
+        applyTheme(event.matches ? 'dark' : 'light');
+        syncToggle();
+      }
+    });
+    // Escape special characters in vCard text fields.
+    function cardText(value) {
+      return value.replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n')
+        .replace(/;/g, '\\;').replace(/,/g, '\\,');
+    }
+    document.getElementById('save-contact').addEventListener('click', () => {
+      const read = id => document.getElementById(id).textContent.trim();
+      const fullName = read('name');
+      const parts = fullName.split(' ');
+      const last = parts.length > 1 ? parts.pop() : '';
+      const mobile = document.getElementById('phone').getAttribute('href').replace(/^tel:/, '');
+      const lines = [
+        'BEGIN:VCARD', 'VERSION:3.0',
+        'N:' + cardText(last) + ';' + cardText(parts.join(' ')) + ';;;',
+        'FN:' + cardText(fullName), 'TITLE:' + cardText(read('role')),
+        'EMAIL:' + cardText(read('email')), 'TEL;TYPE=CELL:' + cardText(mobile),
+        'END:VCARD', ''
+      ];
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Narendar-V.vcf';
+      document.body.appendChild(link);
+      try { link.click(); } finally {
+        link.remove();
+        // Allow the browser time to start reading the download.
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    });
+  </script>
+</body>
+</html>
